@@ -1,0 +1,5 @@
+.suite-bar{background:#1d1b1a;border-bottom:1px solid #494037;color:#f5eddf}
+.suite-nav{display:flex;gap:6px;max-width:1320px;margin:auto;padding:7px 16px;overflow:auto;scrollbar-width:thin}
+.suite-nav a{white-space:nowrap;color:#d9c8b7;text-decoration:none;padding:6px 10px;border-radius:8px;font:600 .875rem/1.4 system-ui,sans-serif}
+.suite-nav a:hover,.suite-nav a[aria-current=page]{color:#ffc178;background:#3b2a20}
+.suite-nav a:focus-visible{outline:2px solid #ffc178;outline-offset:-2px}

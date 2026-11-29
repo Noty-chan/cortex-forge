@@ -198,6 +198,7 @@ function renderAssembly() {
   el("count").textContent = state.modules.length;
   el("mobile-count").textContent = state.modules.length;
   el("preview").disabled = !rows.length;
+  el("make-sheet").hidden = !rows.length || !storageReady;
 }
 
 function openEditor(module = null) {

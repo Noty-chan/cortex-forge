@@ -2,6 +2,7 @@
 :root{color-scheme:dark;--bg:#18191a;--panel:#212223;--line:#3a3936;--cream:#f5eddf;--muted:#b8afa1;--accent:#ffc178;--soft:#332923;--radius:16px;font-family:"Golos Text",system-ui,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:1rem}
 body{margin:0;background:var(--bg);color:var(--cream);line-height:1.5}
 button,input,select,textarea{font:inherit}
