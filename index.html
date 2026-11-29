@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#18191a">
+<meta name="description" content="Собери набор правил Cortex Prime из готовых и авторских модулей.">
+<title>Кузница Cortex — конструктор системы</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23252220'/%3E%3Cpath fill='%23ffc178' d='M16 3 19 13 29 16 19 19 16 29 13 19 3 16 13 13z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="catalog.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner">
+  <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>КУЗНИЦА <b>CORTEX</b></span></a>
+  <span id="save-status" role="status"></span>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-copy"><p class="eyebrow">КОНСТРУКТОР CORTEX PRIME</p><h1>Собери свою<br><em>систему.</em></h1><p>Выбери правила под свою игру, настрой детали и сохрани сборку.</p><a class="button primary" href="#catalog">Открыть каталог</a></div>
+    <div class="art" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="die"><span>8</span></div><div class="spark s1">✦</div><div class="spark s2">✧</div><span class="rune">D4 · D6 · D8 · D10 · D12</span></div>
+  </section>
+  <div class="builder">
+    <section id="catalog">
+      <div class="section-head"><div><h2>Библиотека модулей</h2><p id="results-count"></p></div><button class="button quiet" id="custom" type="button">＋ Свой модуль</button></div>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Найти модуль…" aria-label="Найти модуль"></label>
+      <div id="filters" class="filters" aria-label="Категории"></div>
+      <div id="cards" class="cards"></div>
+    </section>
+    <aside class="assembly" id="assembly" aria-labelledby="assembly-heading">
+      <div class="assembly-header"><h2 id="assembly-heading">Твоя сборка</h2><span class="count" id="count">0</span></div>
+      <label class="field">Название системы<input id="name" maxlength="120" placeholder="Например, Сказы Калаштар"></label>
+      <label class="field">Отправная точка<select id="preset"><option value="">Выбрать шаблон…</option><option value="base">Базовый Cortex</option><option value="story">Герои и отношения</option><option value="powers">Силы и развитие</option></select></label>
+      <div id="warnings" class="warnings"></div>
+      <div id="selected" class="selected"></div>
+      <button class="button primary wide" id="preview" type="button">Свод правил</button>
+      <div class="assembly-actions"><button class="button quiet" id="save-json" type="button">Скачать JSON</button><button class="button quiet" id="load-json" type="button">Импорт JSON</button><button class="button quiet" id="reset" type="button">Очистить</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+    </aside>
+  </div>
+  <footer class="footer"><span>КУЗНИЦА CORTEX</span><span>Неофициальный конструктор для Cortex Prime</span><a href="../cortex-dice/">Бросатор Cortex</a><a href="#assembly">К сборке</a></footer>
+</main>
+<a class="mobile-jump button primary" href="#assembly">Твоя сборка <span id="mobile-count">0</span></a>
+<dialog id="editor"><form id="edit-form">
+  <div class="dialog-head"><h2 id="editor-title">Свой модуль</h2><button class="button quiet" type="button" data-close="editor" aria-label="Закрыть">×</button></div>
+  <label class="field">Название<input id="module-title" maxlength="100" required></label>
+  <label class="field">Категория<select id="module-category"></select></label>
+  <label class="field">Правило<textarea id="module-text" rows="7" maxlength="4000" required></textarea></label>
+  <button class="button primary wide" type="submit">Сохранить модуль</button>
+  <button class="button quiet" id="delete-custom" type="button" hidden>Удалить из библиотеки</button>
+</form></dialog>
+<dialog id="export"><div class="dialog-body">
+  <div class="dialog-head"><h2>Свод правил</h2><button class="button quiet" type="button" data-close="export" aria-label="Закрыть">×</button></div>
+  <textarea id="markdown" aria-label="Свод правил в Markdown" readonly rows="16"></textarea>
+  <div class="assembly-actions"><button class="button primary" id="copy" type="button">Копировать Markdown</button><button class="button quiet" id="save-md" type="button">Скачать .md</button></div>
+</div></dialog>
+<div id="toast" class="toast" role="status"></div>
+</body>
+</html>
